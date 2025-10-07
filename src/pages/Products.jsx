@@ -1,29 +1,93 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import products from "../../public/products";
 
 // Unique categories
 const categories = ["All", ...new Set(products.map((p) => p.category))];
 
+// Shuffle function (used only once on mount)
+const shuffleArray = (array) =>
+  array
+    .map((a) => [Math.random(), a])
+    .sort((a, b) => a[0] - b[0])
+    .map((a) => a[1]);
+
 export default function ProductsPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [modalProduct, setModalProduct] = useState(null);
-  const [visibleCount, setVisibleCount] = useState(10); // initially show 10 products
+  const [visibleCount, setVisibleCount] = useState(10);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [zoom, setZoom] = useState(1);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [dragging, setDragging] = useState(false);
+  const [start, setStart] = useState({ x: 0, y: 0 });
+  const [shuffledProducts, setShuffledProducts] = useState([]);
 
-  const filteredProducts =
+  // ✅ Shuffle products once when the page first loads
+  useEffect(() => {
+    setShuffledProducts(shuffleArray(products));
+  }, []);
+
+  // ✅ Filter by category
+  const filteredByCategory =
     selectedCategory === "All"
-      ? products
+      ? shuffledProducts
       : products.filter((p) => p.category === selectedCategory);
 
+  // ✅ Filter by search (on category or name)
+  const filteredProducts = filteredByCategory.filter(
+    (p) =>
+      p.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (p.name && p.name.toLowerCase().includes(searchQuery.toLowerCase()))
+  );
+
+  // ✅ Visible products (for pagination)
   const visibleProducts = filteredProducts.slice(0, visibleCount);
 
+  // ✅ Handle Show More button
   const handleShowMore = () => {
     if (visibleCount >= filteredProducts.length) {
-      // If all products are visible, reset to initial 10
       setVisibleCount(10);
     } else {
-      // Otherwise, load 10 more
       setVisibleCount((prev) => prev + 10);
     }
+  };
+
+  // Disable page scroll when modal is open
+  useEffect(() => {
+    document.body.style.overflow = modalProduct ? "hidden" : "auto";
+  }, [modalProduct]);
+
+  // ✅ Zoom handling
+  const handleWheelZoom = (e) => {
+    e.preventDefault();
+    const delta = e.deltaY < 0 ? 0.2 : -0.2;
+    setZoom((prev) => {
+      const newZoom = Math.min(Math.max(prev + delta, 1), 3);
+      if (newZoom === 1) setOffset({ x: 0, y: 0 }); // recenter when zoom reset
+      return newZoom;
+    });
+  };
+
+  // ✅ Drag handling for zoomed images
+  const handleMouseDown = (e) => {
+    if (zoom > 1) {
+      setDragging(true);
+      setStart({ x: e.clientX - offset.x, y: e.clientY - offset.y });
+    }
+  };
+
+  const handleMouseMove = (e) => {
+    if (!dragging) return;
+    requestAnimationFrame(() => {
+      setOffset({
+        x: e.clientX - start.x,
+        y: e.clientY - start.y,
+      });
+    });
+  };
+
+  const handleMouseUp = () => {
+    setDragging(false);
   };
 
   return (
@@ -33,14 +97,39 @@ export default function ProductsPage() {
           Our Products
         </h1>
 
-        {/* Category Filter */}
+        {/* 🔍 Search Input */}
+        <div className="relative flex justify-center mb-6 w-full max-w-md mx-auto">
+          <input
+            type="text"
+            placeholder="Search categories or names..."
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setVisibleCount(10);
+            }}
+            className="w-full px-4 py-2 rounded-full border border-yellow-300 focus:outline-none focus:ring-2 focus:ring-yellow-500 pr-10"
+          />
+          {searchQuery && (
+            <button
+              onClick={() => {
+                setSearchQuery("");
+                setVisibleCount(10);
+              }}
+              className="absolute inset-y-0 right-3 flex items-center text-gray-400 hover:text-gray-600"
+            >
+              Clear
+            </button>
+          )}
+        </div>
+
+        {/* 🏷 Category Filter */}
         <div className="flex flex-wrap justify-center gap-3 mb-8">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => {
                 setSelectedCategory(cat);
-                setVisibleCount(10); // reset visible count on category change
+                setVisibleCount(10);
               }}
               className={`px-4 py-2 rounded-full font-medium transition ${
                 selectedCategory === cat
@@ -53,32 +142,39 @@ export default function ProductsPage() {
           ))}
         </div>
 
-        {/* Products Grid */}
+        {/* 🖼 Products Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-          {visibleProducts.map((product) => (
-            <div
-              key={product.id}
-              className="bg-white rounded-xl shadow-md hover:shadow-lg transition-transform duration-300 hover:scale-105 overflow-hidden relative cursor-pointer"
-            >
-              <img
-                src={product.img}
-                alt={product.name}
-                className="w-full h-40 sm:h-48 object-cover"
-                onClick={() => setModalProduct(product)}
-              />
-              <div className="p-4 text-center">
-                <h2 className="text-lg sm:text-xl font-semibold text-gray-800">
-                  {product.name}
-                </h2>
-                <p className="mt-2 text-yellow-600 font-bold">
-                  {product.price}
-                </p>
+          {visibleProducts.length > 0 ? (
+            visibleProducts.map((product, index) => (
+              <div
+                key={index}
+                className="bg-white rounded-xl shadow-md hover:shadow-lg transition-transform duration-300 hover:scale-105 overflow-hidden relative cursor-pointer flex flex-col"
+              >
+                <img
+                  src={product.img}
+                  alt={product.name}
+                  className="w-full h-40 sm:h-48 object-cover"
+                  onClick={() => {
+                    setModalProduct(product);
+                    setZoom(1);
+                    setOffset({ x: 0, y: 0 });
+                  }}
+                />
+                {product.name && (
+                  <p className="text-center mt-2 text-yellow-700 font-bold text-sm sm:text-base md:text-lg px-3 py-1 bg-yellow-100 shadow-sm hover:shadow-lg transition-all select-none">
+                    {product.name}
+                  </p>
+                )}
               </div>
-            </div>
-          ))}
+            ))
+          ) : (
+            <p className="col-span-full text-center text-gray-500 text-lg mt-6 animate-pulse">
+              Oops! No products found for this category or search.
+            </p>
+          )}
         </div>
 
-        {/* Show More / Show Less Button */}
+        {/* 📍 Show More / Less Button */}
         {filteredProducts.length > 10 && (
           <div className="flex justify-center mt-8">
             <button
@@ -93,30 +189,68 @@ export default function ProductsPage() {
         )}
       </div>
 
-      {/* Modal / Lightbox */}
+      {/* 🔎 Modal / Lightbox */}
       {modalProduct && (
         <div
-          className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+          className="fixed inset-0 bg-black/70 flex items-center justify-center z-50"
           onClick={() => setModalProduct(null)}
         >
           <div
-            className="bg-white rounded-xl shadow-2xl p-6 relative max-w-md w-full"
+            className="bg-white rounded-xl shadow-2xl relative w-full max-w-5xl p-4 md:p-6 flex flex-col items-center"
             onClick={(e) => e.stopPropagation()}
           >
-            <img
-              src={modalProduct.img}
-              alt={modalProduct.name}
-              className="w-full h-64 sm:h-80 object-cover rounded-lg"
-            />
-            <h2 className="text-2xl font-bold mt-4 text-gray-800">
-              {modalProduct.name}
-            </h2>
-            <p className="text-yellow-600 font-bold mt-2">
-              {modalProduct.price}
-            </p>
+            <div
+              className="overflow-hidden flex justify-center items-center w-full"
+              onWheel={handleWheelZoom}
+              onMouseDown={handleMouseDown}
+              onMouseMove={handleMouseMove}
+              onMouseUp={handleMouseUp}
+              onMouseLeave={handleMouseUp}
+              style={{
+                cursor: zoom > 1 ? (dragging ? "grabbing" : "grab") : "zoom-in",
+                height: "70vh",
+                maxHeight: "80vh",
+                width: "100%",
+              }}
+            >
+              <img
+                src={modalProduct.img}
+                alt={modalProduct.name}
+                draggable={false}
+                className="rounded-lg select-none transition-transform ease-linear duration-75"
+                style={{
+                  transform: `translate(${offset.x}px, ${offset.y}px) scale(${zoom})`,
+                  width: "100%",
+                  height: "100%",
+                  maxHeight: "100%",
+                  objectFit: "contain",
+                }}
+              />
+            </div>
+
+            {/* Zoom controls */}
+            <div className="hidden md:flex justify-center gap-4 mt-4">
+              <button
+                onClick={() => setZoom((prev) => Math.min(prev + 0.2, 3))}
+                className="px-4 py-2 bg-yellow-500 text-white rounded-full font-semibold shadow hover:bg-yellow-600 transition"
+              >
+                Zoom In +
+              </button>
+              <button
+                onClick={() => {
+                  const z = Math.max(zoom - 0.2, 1);
+                  if (z === 1) setOffset({ x: 0, y: 0 });
+                  setZoom(z);
+                }}
+                className="px-4 py-2 bg-yellow-500 text-white rounded-full font-semibold shadow hover:bg-yellow-600 transition"
+              >
+                Zoom Out −
+              </button>
+            </div>
+
             <button
               onClick={() => setModalProduct(null)}
-              className="absolute top-3 right-3 text-gray-600 hover:text-gray-800 transition"
+              className="absolute top-3 right-3 text-gray-600 hover:text-gray-800 text-2xl font-bold transition"
             >
               ✕
             </button>

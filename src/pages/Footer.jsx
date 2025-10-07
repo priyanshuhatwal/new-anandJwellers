@@ -17,7 +17,7 @@ export default function FooterPage() {
           {/* Logo & Description */}
           <div className="flex flex-col items-start">
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-14 h-14 rounded-full overflow-hidden shadow-md">
+              <div className="w-14 h-14 ">
                 <img
                   src={logo}
                   alt="New Anand Jwellers"
@@ -39,10 +39,10 @@ export default function FooterPage() {
               Our Expertise
             </h4>
             <ul className="space-y-2 text-gray-700">
-              <li>💎 Exquisite Diamond Jewellery</li>
-              <li>👑 Elegant Gold Collections</li>
-              <li>✨ Timeless Silver Designs</li>
-              <li>🛍️ Personalized Custom Pieces</li>
+              <li>💎 Shiny Diamond Jewellery</li>
+              <li>👑 Beautiful Gold Collection</li>
+              <li>✨ Elegant Silver Designs</li>
+              <li>🛍️ Custom Made for You</li>
             </ul>
           </div>
 
