@@ -25,11 +25,11 @@ export default function FooterPage() {
                 />
               </div>
               <span className="text-lg font-extrabold text-yellow-700">
-                New Anand Jwellers
+                New Anand Jewellers
               </span>
             </div>
             <p className="text-gray-700 text-sm sm:text-base">
-              Fine Jewellery & Heirlooms. Crafting timeless elegance since 1976.
+              Fine Jewellery & Heirlooms. Crafting timeless elegance since 300 Years.
             </p>
           </div>
 
@@ -62,27 +62,17 @@ export default function FooterPage() {
               Email: sureshkadelsk@gmail.com
             </p>
 
-            <div className="flex gap-3 mt-4 text-2xl">
+            <div className="flex items-center  gap-3 mt-4 text-2xl">
+              <h1 className="text-[18px] ">Let’s Connect</h1>
+
               <a
-                href="#"
-                className="text-gray-700 hover:text-blue-500 transition transform hover:scale-125"
-              >
-                <RiTwitterFill />
-              </a>
-              <a
-                href="#"
-                className="text-gray-700 hover:text-purple-600 transition transform hover:scale-125"
-              >
-                <RiGithubFill />
-              </a>
-              <a
-                href="#"
+                href="https://www.instagram.com/newanandjewllersjjn?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
                 className="text-gray-700 hover:text-pink-600 transition transform hover:scale-125"
               >
                 <RiInstagramFill />
               </a>
               <a
-                href="https://wa.me/918949093837"
+                href="https://wa.me/919829032110"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-700 hover:text-green-500 transition transform hover:scale-125"

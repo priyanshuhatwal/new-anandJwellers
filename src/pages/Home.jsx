@@ -171,7 +171,7 @@ export default function HomePage() {
         {/* First Shop - Full screen image */}
         <div className="w-full h-screen relative rounded-2xl overflow-hidden shadow-lg">
           <img
-            src="https://content.jdmagicbox.com/comp/jhunjhunu/p2/9999p1592.1592.210904233404.r5p2/catalogue/new-anand-jewellers-milap-nagar-jhunjhunu-jewellery-showrooms-lreomao20y.jpg"
+            src="/src/assets/shop.jpg"
             alt="Shop Front"
             className="w-full h-full object-cover"
           />
@@ -195,7 +195,7 @@ export default function HomePage() {
         <div className="mt-16 flex flex-col md:flex-row items-center gap-8 md:gap-16">
           <div className="md:w-1/2">
             <img
-              src="https://www.adgully.com/img/800/202403/anand-pandit.jpg"
+              src="/src/assets/image.png"
               alt="Owner"
               className="rounded-2xl shadow-2xl w-full h-auto object-cover"
             />
@@ -210,7 +210,7 @@ export default function HomePage() {
               timeless designs and impeccable service.
             </p>
             <p className="mt-4 text-yellow-500 font-semibold">
-              Shop Since: 1976  
+              Shop Since: 300 Years
             </p>
           </div>
         </div>
@@ -231,7 +231,7 @@ export default function HomePage() {
           </div>
           <div className="md:w-1/2 order-1 md:order-2">
             <img
-              src="https://content.jdmagicbox.com/v2/comp/mumbai/l5/022pxx22.xx22.130207233007.i6l5/catalogue/anil-jewellers-mumbai-yw2xpfgiwg.jpg"
+              src="/src/assets/aj.png"
               alt="Second Shop"
               className="rounded-2xl shadow-2xl w-full h-auto object-cover"
             />

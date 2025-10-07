@@ -46,7 +46,7 @@ export default function LuxuryNavbar() {
                       style={{ fontFamily: "'Playfair Display', serif" }}
                     >
                       <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#FFD700] via-[#E6B800] to-[#E6B800]">
-                        New Anand Jwellers
+                        New Anand Jewellers
                       </span>
                     </div>
                     <div className="text-xs text-black tracking-wider">

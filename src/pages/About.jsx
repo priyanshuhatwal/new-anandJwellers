@@ -7,8 +7,7 @@ export default function AboutPage() {
       <section
         className="relative w-full h-screen bg-cover bg-center"
         style={{
-          backgroundImage:
-            "url('https://content.jdmagicbox.com/comp/jhunjhunu/p2/9999p1592.1592.210904233404.r5p2/catalogue/new-anand-jewellers-milap-nagar-jhunjhunu-jewellery-showrooms-lreomao20y.jpg')",
+          backgroundImage: "url('/src/assets/shop.jpg')",
         }}
       >
         <div className="absolute inset-0 bg-black/50 flex flex-col justify-center items-center text-center px-4">
@@ -16,7 +15,7 @@ export default function AboutPage() {
             About New Anand Jewellers
           </h1>
           <p className="mt-4 text-white text-lg sm:text-xl md:text-2xl drop-shadow-sm">
-            Crafting Timeless Elegance Since 1976
+            Crafting Timeless Elegance Since 300 Years
           </p>
         </div>
       </section>
@@ -25,14 +24,14 @@ export default function AboutPage() {
       <section className="max-w-7xl mx-auto mt-16 px-4 sm:px-6 md:px-10 flex flex-col md:flex-row items-center gap-12">
         <div className="md:w-1/2">
           <img
-            src="https://www.adgully.com/img/800/202403/anand-pandit.jpg"
+            src="/src/assets/image.png"
             alt="Owner"
             className="rounded-2xl shadow-2xl w-full h-auto object-cover"
           />
         </div>
         <div className="md:w-1/2 text-center md:text-left">
           <h2 className="text-3xl sm:text-4xl font-bold text-yellow-600">
-            Mr. Anand Kumar
+            Mr. Suresh Soni
           </h2>
           <p className="mt-4 text-gray-700 text-lg sm:text-xl">
             A passionate jeweller with over 25 years of experience crafting
@@ -52,18 +51,17 @@ export default function AboutPage() {
           {/* Main Store */}
           <div className="flex flex-col md:flex-row gap-6 items-center bg-white rounded-3xl shadow-xl p-6">
             <img
-              src="https://content.jdmagicbox.com/comp/jhunjhunu/p2/9999p1592.1592.210904233404.r5p2/catalogue/new-anand-jewellers-milap-nagar-jhunjhunu-jewellery-showrooms-lreomao20y.jpg"
+              src="/src/assets/shop.jpg"
               alt="Main Store"
               className="w-full md:w-1/2 rounded-2xl shadow-2xl object-cover"
             />
             <div className="md:w-1/2 text-center md:text-left">
               <h3 className="text-2xl sm:text-3xl font-bold text-yellow-600">
-                Main Store - New Anand Jwellers
+                Main Store - New Anand Jewellers
               </h3>
               <p className="mt-2 text-gray-700">
-                Our flagship
-                store offers an exquisite range of gold, diamond, and silver
-                jewellery.
+                Our flagship store offers an exquisite range of gold, diamond,
+                and silver jewellery.
               </p>
               <p className="mt-2 font-semibold text-gray-800">
                 Address: Near J.K. Modi School Chouraha, Between Road No. 2 and
@@ -75,13 +73,13 @@ export default function AboutPage() {
           {/* Branch Store */}
           <div className="flex flex-col md:flex-row gap-6 items-center bg-white rounded-3xl shadow-xl p-6">
             <img
-              src="https://content.jdmagicbox.com/v2/comp/mumbai/l5/022pxx22.xx22.130207233007.i6l5/catalogue/anil-jewellers-mumbai-yw2xpfgiwg.jpg"
+              src="/src/assets/aj.png"
               alt="Branch Store"
               className="w-full md:w-1/2 rounded-2xl shadow-2xl object-cover"
             />
             <div className="md:w-1/2 text-center md:text-left">
               <h3 className="text-2xl sm:text-3xl font-bold text-yellow-600">
-                Branch - <br /> Anand Jwellers
+                Branch - <br /> Anand Jewellers
               </h3>
               <p className="mt-2 text-gray-700">
                 Our second store offers personalized consultations and exclusive
