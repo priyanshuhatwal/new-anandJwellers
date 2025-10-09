@@ -13,7 +13,7 @@ export default function StoreLocatorPage() {
         {/* Store 1 */}
         <div className="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col">
           <img
-            src="../public/assets/shop.jpg"
+            src="../assets/shop.jpg"
             alt="New Anand Jewellers - Main"
             className="w-full h-auto max-h-96 md:max-h-[32rem] object-contain"
           />

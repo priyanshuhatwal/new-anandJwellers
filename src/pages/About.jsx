@@ -7,7 +7,7 @@ export default function AboutPage() {
       <section
         className="relative w-full h-screen bg-cover bg-center"
         style={{
-          backgroundImage: "url('../assets/Shop.jpg')",
+          backgroundImage: "url('../assets/shop.jpg')",
         }}
       >
         <div className="absolute inset-0 bg-black/50 flex flex-col justify-center items-center text-center px-4">
@@ -24,7 +24,7 @@ export default function AboutPage() {
       <section className="max-w-7xl mx-auto mt-16 px-4 sm:px-6 md:px-10 flex flex-col md:flex-row items-center gap-12">
         <div className="md:w-1/2">
           <img
-            src="../assets/image.png"
+            src="../assets/owner.png"
             alt="Owner"
             className="rounded-2xl shadow-2xl w-full h-auto object-cover"
           />
