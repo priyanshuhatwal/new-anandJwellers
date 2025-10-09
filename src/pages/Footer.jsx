@@ -5,7 +5,7 @@ import {
   RiInstagramFill,
   RiWhatsappFill,
 } from "react-icons/ri";
-import logo from "../assets/logo.png";
+import logo from "/assets/logo.png";
 
 
 export default function FooterPage() {
