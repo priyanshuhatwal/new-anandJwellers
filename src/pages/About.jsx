@@ -7,7 +7,7 @@ export default function AboutPage() {
       <section
         className="relative w-full h-screen bg-cover bg-center"
         style={{
-          backgroundImage: "url('/src/assets/shop.jpg')",
+          backgroundImage: "url('../public/assets/Shop.jpg')",
         }}
       >
         <div className="absolute inset-0 bg-black/50 flex flex-col justify-center items-center text-center px-4">
@@ -24,7 +24,7 @@ export default function AboutPage() {
       <section className="max-w-7xl mx-auto mt-16 px-4 sm:px-6 md:px-10 flex flex-col md:flex-row items-center gap-12">
         <div className="md:w-1/2">
           <img
-            src="/src/assets/image.png"
+            src="../public/assets/image.png"
             alt="Owner"
             className="rounded-2xl shadow-2xl w-full h-auto object-cover"
           />
@@ -51,7 +51,7 @@ export default function AboutPage() {
           {/* Main Store */}
           <div className="flex flex-col md:flex-row gap-6 items-center bg-white rounded-3xl shadow-xl p-6">
             <img
-              src="/src/assets/shop.jpg"
+              src="../public/assets/shop.jpg"
               alt="Main Store"
               className="w-full md:w-1/2 rounded-2xl shadow-2xl object-cover"
             />
@@ -73,7 +73,7 @@ export default function AboutPage() {
           {/* Branch Store */}
           <div className="flex flex-col md:flex-row gap-6 items-center bg-white rounded-3xl shadow-xl p-6">
             <img
-              src="/src/assets/aj.png"
+              src="../public/assets/aj.png"
               alt="Branch Store"
               className="w-full md:w-1/2 rounded-2xl shadow-2xl object-cover"
             />

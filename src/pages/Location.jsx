@@ -13,9 +13,9 @@ export default function StoreLocatorPage() {
         {/* Store 1 */}
         <div className="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col">
           <img
-            src="https://content.jdmagicbox.com/comp/jhunjhunu/p2/9999p1592.1592.210904233404.r5p2/catalogue/new-anand-jewellers-milap-nagar-jhunjhunu-jewellery-showrooms-lreomao20y.jpg"
+            src="../public/assets/shop.jpg"
             alt="New Anand Jewellers - Main"
-            className="w-full h-64 md:h-80 object-cover"
+            className="w-full h-auto max-h-96 md:max-h-[32rem] object-contain"
           />
           <div className="p-6 flex flex-col gap-3">
             <h2 className="text-2xl font-bold text-yellow-600">
@@ -33,7 +33,7 @@ export default function StoreLocatorPage() {
                 setSelectedStore({
                   name: "New Anand Jewellers - Main",
                   mapLink:
-                    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3683.480844116061!2d75.82619141537787!3d26.914684983163594!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db5c24d3b8e7f%3A0xaebd9b5580d6cf5e!2sMain%20Market%2C%20Jaipur%2C%20Rajasthan!5e0!3m2!1sen!2sin!4v1695612345678!5m2!1sen!2sin",
+                    "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1277.6119333815773!2d75.40043990772777!3d28.117112164230548!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2s!5e1!3m2!1sen!2sin!4v1759989357504!5m2!1sen!2sin",
                 })
               }
               className="mt-3 px-6 py-2 bg-yellow-500 text-white font-bold rounded-xl hover:bg-yellow-600 transition"
@@ -46,9 +46,9 @@ export default function StoreLocatorPage() {
         {/* Store 2 */}
         <div className="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col">
           <img
-            src="https://content.jdmagicbox.com/v2/comp/mumbai/l5/022pxx22.xx22.130207233007.i6l5/catalogue/anil-jewellers-mumbai-yw2xpfgiwg.jpg"
+            src="../public/assets/aj.png"
             alt="New Anand Jewellers - City Center"
-            className="w-full h-64 md:h-80 object-cover"
+            className="w-full h-auto max-h-96 md:max-h-[32rem] object-contain"
           />
           <div className="p-6 flex flex-col gap-3">
             <h2 className="text-2xl font-bold text-yellow-600">
@@ -66,7 +66,7 @@ export default function StoreLocatorPage() {
                 setSelectedStore({
                   name: "New Anand Jewellers - City Center",
                   mapLink:
-                    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3683.654321!2d75.810123!3d26.905432!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db5c234abcd%3A0xabcdef123456!2sCity%20Center%2C%20Jaipur%2C%20Rajasthan!5e0!3m2!1sen!2sin!4v1695612345679!5m2!1sen!2sin",
+                    "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1277.6119333815773!2d75.40043990772777!3d28.117112164230548!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2s!5e1!3m2!1sen!2sin!4v1759989357504!5m2!1sen!2sin",
                 })
               }
               className="mt-3 px-6 py-2 bg-yellow-500 text-white font-bold rounded-xl hover:bg-yellow-600 transition"

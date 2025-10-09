@@ -171,7 +171,7 @@ export default function HomePage() {
         {/* First Shop - Full screen image */}
         <div className="w-full h-screen relative rounded-2xl overflow-hidden shadow-lg">
           <img
-            src="/src/assets/shop.jpg"
+            src="../public/assets/Shop.jpg"
             alt="Shop Front"
             className="w-full h-full object-cover"
           />
@@ -195,7 +195,7 @@ export default function HomePage() {
         <div className="mt-16 flex flex-col md:flex-row items-center gap-8 md:gap-16">
           <div className="md:w-1/2">
             <img
-              src="/src/assets/image.png"
+              src="../public/assets/image.png"
               alt="Owner"
               className="rounded-2xl shadow-2xl w-full h-auto object-cover"
             />
@@ -231,7 +231,7 @@ export default function HomePage() {
           </div>
           <div className="md:w-1/2 order-1 md:order-2">
             <img
-              src="/src/assets/aj.png"
+              src="../public/assets/aj.png"
               alt="Second Shop"
               className="rounded-2xl shadow-2xl w-full h-auto object-cover"
             />
