@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import logo from "/assets/logo.png";
 
 export default function LuxuryNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -35,7 +34,7 @@ export default function LuxuryNavbar() {
                 <Link to="/" className="flex items-center gap-3">
                   <div className="w-16 h-16 overflow-hidden transform hover:scale-105 transition duration-300">
                     <img
-                      src={logo}
+                      src="/assets/logo.png"
                       alt="New Anand Jwellers"
                       className="w-full h-full object-contain"
                     />
@@ -116,7 +115,7 @@ export default function LuxuryNavbar() {
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 ">
                 <img
-                  src={logo}
+                  src="/assets/logo.png"
                   alt="New Anand Jwellers"
                   className="w-full h-full object-contain"
                 />
