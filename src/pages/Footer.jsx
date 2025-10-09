@@ -5,7 +5,6 @@ import {
   RiInstagramFill,
   RiWhatsappFill,
 } from "react-icons/ri";
-import logo from "/assets/logo.png";
 
 
 export default function FooterPage() {
@@ -19,7 +18,7 @@ export default function FooterPage() {
             <div className="flex items-center gap-3 mb-2">
               <div className="w-14 h-14 ">
                 <img
-                  src={logo}
+                  src="/assets/logo.png"
                   alt="New Anand Jwellers"
                   className="w-full h-full object-contain"
                 />
@@ -29,7 +28,8 @@ export default function FooterPage() {
               </span>
             </div>
             <p className="text-gray-700 text-sm sm:text-base">
-              Fine Jewellery & Heirlooms. Crafting timeless elegance since 300 Years.
+              Fine Jewellery & Heirlooms. Crafting timeless elegance since 300
+              Years.
             </p>
           </div>
 
