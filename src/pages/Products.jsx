@@ -44,12 +44,16 @@ export default function ProductsPage() {
   // ✅ Visible products (for pagination)
   const visibleProducts = filteredProducts.slice(0, visibleCount);
 
-  // ✅ Handle Show More button
+  // ✅ Handle Show More button with loading animation
   const handleShowMore = () => {
     if (visibleCount >= filteredProducts.length) {
       setVisibleCount(10);
     } else {
-      setVisibleCount((prev) => prev + 10);
+      setLoading(true);
+      setTimeout(() => {
+        setVisibleCount((prev) => prev + 10);
+        setLoading(false);
+      }, 1400); // loading duration for next batch
     }
   };
 
@@ -91,35 +95,35 @@ export default function ProductsPage() {
     setDragging(false);
   };
 
-  // ✅ Handle category click with loading
+  // ✅ Handle category click with loading for first 10 products
   const handleCategoryClick = (cat) => {
     if (cat === selectedCategory) return;
     setLoading(true);
     setSelectedCategory(cat);
     setVisibleCount(10);
 
-    // Preload all images in the selected category
     const productsToLoad =
       cat === "All"
         ? shuffledProducts
         : shuffledProducts.filter((p) => p.category === cat);
 
     let loadedCount = 0;
-    if (productsToLoad.length === 0) {
+    const batch = productsToLoad.slice(0, 10);
+    if (batch.length === 0) {
       setLoading(false);
       return;
     }
 
-    productsToLoad.forEach((p) => {
+    batch.forEach((p) => {
       const img = new Image();
       img.src = p.img;
       img.onload = () => {
         loadedCount++;
-        if (loadedCount === productsToLoad.length) setLoading(false);
+        if (loadedCount === batch.length) setLoading(false);
       };
       img.onerror = () => {
         loadedCount++;
-        if (loadedCount === productsToLoad.length) setLoading(false);
+        if (loadedCount === batch.length) setLoading(false);
       };
     });
   };
