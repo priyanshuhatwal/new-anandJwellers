@@ -24,7 +24,7 @@ export default function AboutPage() {
       <section className="max-w-7xl mx-auto mt-16 px-4 sm:px-6 md:px-10 flex flex-col md:flex-row items-center gap-12">
         <div className="md:w-1/2">
           <img
-            src="../assets/owner.png"
+            src="/assets/owner.png"
             alt="Owner"
             className="rounded-2xl shadow-2xl w-full h-auto object-cover"
           />
@@ -51,7 +51,7 @@ export default function AboutPage() {
           {/* Main Store */}
           <div className="flex flex-col md:flex-row gap-6 items-center bg-white rounded-3xl shadow-xl p-6">
             <img
-              src="../assets/shop.jpg"
+              src="/assets/shop.jpg"
               alt="Main Store"
               className="w-full md:w-1/2 rounded-2xl shadow-2xl object-cover"
             />
@@ -73,7 +73,7 @@ export default function AboutPage() {
           {/* Branch Store */}
           <div className="flex flex-col md:flex-row gap-6 items-center bg-white rounded-3xl shadow-xl p-6">
             <img
-              src="../assets/aj.png"
+              src="/assets/aj.png"
               alt="Branch Store"
               className="w-full md:w-1/2 rounded-2xl shadow-2xl object-cover"
             />
