@@ -21,6 +21,7 @@ export default function ProductsPage() {
   const [dragging, setDragging] = useState(false);
   const [start, setStart] = useState({ x: 0, y: 0 });
   const [shuffledProducts, setShuffledProducts] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   // ✅ Shuffle products once when the page first loads
   useEffect(() => {
@@ -31,7 +32,7 @@ export default function ProductsPage() {
   const filteredByCategory =
     selectedCategory === "All"
       ? shuffledProducts
-      : products.filter((p) => p.category === selectedCategory);
+      : shuffledProducts.filter((p) => p.category === selectedCategory);
 
   // ✅ Filter by search (on category or name)
   const filteredProducts = filteredByCategory.filter(
@@ -52,7 +53,7 @@ export default function ProductsPage() {
     }
   };
 
-  // Disable page scroll when modal is open
+  // ✅ Disable page scroll when modal is open
   useEffect(() => {
     document.body.style.overflow = modalProduct ? "hidden" : "auto";
   }, [modalProduct]);
@@ -63,7 +64,7 @@ export default function ProductsPage() {
     const delta = e.deltaY < 0 ? 0.2 : -0.2;
     setZoom((prev) => {
       const newZoom = Math.min(Math.max(prev + delta, 1), 3);
-      if (newZoom === 1) setOffset({ x: 0, y: 0 }); // recenter when zoom reset
+      if (newZoom === 1) setOffset({ x: 0, y: 0 });
       return newZoom;
     });
   };
@@ -88,6 +89,39 @@ export default function ProductsPage() {
 
   const handleMouseUp = () => {
     setDragging(false);
+  };
+
+  // ✅ Handle category click with loading
+  const handleCategoryClick = (cat) => {
+    if (cat === selectedCategory) return;
+    setLoading(true);
+    setSelectedCategory(cat);
+    setVisibleCount(10);
+
+    // Preload all images in the selected category
+    const productsToLoad =
+      cat === "All"
+        ? shuffledProducts
+        : shuffledProducts.filter((p) => p.category === cat);
+
+    let loadedCount = 0;
+    if (productsToLoad.length === 0) {
+      setLoading(false);
+      return;
+    }
+
+    productsToLoad.forEach((p) => {
+      const img = new Image();
+      img.src = p.img;
+      img.onload = () => {
+        loadedCount++;
+        if (loadedCount === productsToLoad.length) setLoading(false);
+      };
+      img.onerror = () => {
+        loadedCount++;
+        if (loadedCount === productsToLoad.length) setLoading(false);
+      };
+    });
   };
 
   return (
@@ -127,10 +161,7 @@ export default function ProductsPage() {
           {categories.map((cat) => (
             <button
               key={cat}
-              onClick={() => {
-                setSelectedCategory(cat);
-                setVisibleCount(10);
-              }}
+              onClick={() => handleCategoryClick(cat)}
               className={`px-4 py-2 rounded-full font-medium transition ${
                 selectedCategory === cat
                   ? "bg-yellow-500 text-white shadow-lg"
@@ -144,7 +175,55 @@ export default function ProductsPage() {
 
         {/* 🖼 Products Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-          {visibleProducts.length > 0 ? (
+          {loading ? (
+            <div className="col-span-full flex flex-col items-center justify-center py-20">
+              {/* Gold rotating ring */}
+              <div className="relative w-24 h-24 mb-8">
+                <div className="absolute inset-0 rounded-full border-4 border-yellow-500 border-t-transparent animate-spin-slow shadow-lg"></div>
+                <div className="absolute inset-6 rounded-full bg-yellow-200 opacity-50"></div>
+                <div className="absolute inset-0 flex items-center justify-center text-yellow-600 font-bold text-lg">
+                  💍
+                </div>
+              </div>
+
+              {/* Shimmer text */}
+              <h2 className="relative text-2xl md:text-3xl font-bold text-yellow-700 mb-4 overflow-hidden">
+                <span className="bg-gradient-to-r from-yellow-600 via-yellow-400 to-yellow-600 bg-clip-text text-transparent animate-shimmer">
+                  Loading Precious Jewels...
+                </span>
+              </h2>
+
+              {/* Sparkling dots */}
+              <div className="flex gap-2 mt-3">
+                {[...Array(5)].map((_, i) => (
+                  <div
+                    key={i}
+                    className="w-3 h-3 bg-yellow-400 rounded-full animate-bounce"
+                    style={{ animationDelay: `${i * 0.2}s` }}
+                  ></div>
+                ))}
+              </div>
+
+              {/* Inline keyframes */}
+              <style>{`
+                @keyframes spin-slow {
+                  0% { transform: rotate(0deg); }
+                  100% { transform: rotate(360deg); }
+                }
+                .animate-spin-slow {
+                  animation: spin-slow 3s linear infinite;
+                }
+                @keyframes shimmer {
+                  0% { background-position: -200% center; }
+                  100% { background-position: 200% center; }
+                }
+                .animate-shimmer {
+                  background-size: 200% auto;
+                  animation: shimmer 2s linear infinite;
+                }
+              `}</style>
+            </div>
+          ) : visibleProducts.length > 0 ? (
             visibleProducts.map((product, index) => (
               <div
                 key={index}
@@ -175,7 +254,7 @@ export default function ProductsPage() {
         </div>
 
         {/* 📍 Show More / Less Button */}
-        {filteredProducts.length > 10 && (
+        {filteredProducts.length > 10 && !loading && (
           <div className="flex justify-center mt-8">
             <button
               onClick={handleShowMore}
